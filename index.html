@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Engine Wheel | Amanda Schlegel</title>
+<meta name="description" content="A free 10-minute self-assessment for founders and CEOs: check both your go-to-market system and your sales culture, and see where to start.">
+</head>
+<body style="margin:0">
+
+<!-- ===== SALES ENGINE WHEEL — paste everything from here to the END marker into a code block on your site ===== -->
+<div id="sew">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap');
+#sew{--ink:#000000;--muted:#6C6C6C;--line:#DDEFD0;--bg:#FFFFFF;--soft:#F4FAEF;--mint:#ADDCCA;--accent:#52ADA2;--green:#AADE87;
+  --low:#DCF0ED;--elev:#97CEC7;--high:#52ADA2;--sev:#1F4B47;
+  font-family:"Montserrat",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+#sew *{box-sizing:border-box}
+#sew .wrap{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+#sew h1,#sew h2,#sew h3{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+#sew h1{font-size:clamp(34px,5vw,54px);line-height:1.05}
+#sew h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+#sew h3{font-size:21px}
+#sew .eyebrow{letter-spacing:.08em;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:14px}
+#sew p{margin:0 0 14px}
+#sew .muted{color:var(--muted)}
+#sew .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line)}
+#sew .hero p.lede{font-size:19px;margin-top:18px;max-width:560px}
+#sew .facts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}
+#sew .fact{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+#sew .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+#sew .btn:hover{background:var(--accent)}
+#sew .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+#sew .btn.ghost:hover{background:var(--soft)}
+#sew .btn[disabled]{opacity:.45;cursor:not-allowed}
+#sew .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;margin-top:48px;align-items:start}
+#sew .side{position:sticky;top:20px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px}
+#sew .side .count{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+#sew .bar{height:6px;background:#fff;border-radius:99px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+#sew .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+#sew .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--muted);margin-top:14px;justify-content:center}
+#sew .legend span{display:inline-flex;align-items:center;gap:6px}
+#sew .legend b{width:10px;height:10px;border-radius:3px;display:inline-block}
+#sew svg text{font-family:inherit}
+#sew .seg{cursor:pointer;transition:opacity .2s}
+#sew .seg:hover{opacity:.8}
+#sew .stage{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:36px}
+#sew .stage .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#sew .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink)}
+#sew .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+#sew .area{margin-bottom:40px;scroll-margin-top:20px}
+#sew .area-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+#sew .area-head .tag{font-size:13px;color:var(--muted);white-space:nowrap}
+#sew .area-desc{font-size:14px;color:var(--muted);margin:8px 0 4px}
+#sew .q{padding:18px 0;border-bottom:1px dashed var(--line);scroll-margin-top:20px}
+#sew .q.flag{background:#F4FAEF;border-radius:10px;padding-left:12px;padding-right:12px}
+#sew .q p{margin:0 0 12px;font-size:16.5px}
+#sew .q p b{color:var(--muted);font-weight:500;margin-right:6px}
+#sew .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#sew .scale label{position:relative}
+#sew .scale input{position:absolute;opacity:0;pointer-events:none}
+#sew .scale span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:9px 4px;font-size:14px;cursor:pointer;background:#fff;transition:all .15s}
+#sew .scale span:hover{border-color:var(--muted)}
+#sew .scale input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+#sew .scale input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#sew .scale label.dk span{color:var(--muted);font-style:italic}
+#sew .scale label.dk input:checked+span{color:#fff}
+#sew .submit{background:var(--ink);color:#fff;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#sew .submit .btn{background:#fff;color:var(--ink)}
+#sew .submit .btn:hover{background:var(--green)}
+#sew #sew-results{display:none;margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+#sew .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 20px}
+#sew .kpi{border:1px solid var(--line);border-radius:16px;padding:20px}
+#sew .kpi .big{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-size:44px;line-height:1}
+#sew .kpi .lbl{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+#sew .pill{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;color:#000000}
+#sew .res-grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:40px;align-items:start}
+#sew table{width:100%;border-collapse:collapse;font-size:15px}
+#sew th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 6px}
+#sew td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:middle}
+#sew td.num{font-variant-numeric:tabular-nums}
+#sew .mini{height:6px;background:var(--soft);border-radius:99px;position:relative;min-width:80px}
+#sew .mini i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+#sew .mini em{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--ink);opacity:.5}
+#sew .starts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+#sew .start{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+#sew .start .n{font-family:"Montserrat",Helvetica,Arial,sans-serif;font-size:30px;color:var(--ink);line-height:1}
+#sew .start .area-n{font-size:12px;letter-spacing:.05em;color:var(--muted);margin:10px 0 6px}
+#sew .start .sym{font-size:15px;margin-bottom:12px}
+#sew .start .fix{font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+#sew .start .speed{font-size:12px;color:var(--ink);font-weight:600;margin-top:8px}
+#sew .rec{margin-top:44px;background:var(--green);border-radius:22px;padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
+#sew .rec ul{margin:10px 0 0;padding-left:18px}
+#sew .rec li{margin-bottom:6px}
+#sew .rec .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+#sew .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+#sew .part{margin:10px 0 26px;padding:18px 22px;border-radius:16px;background:var(--ink);color:#fff}
+#sew .part .eyebrow{color:var(--mint);margin-bottom:6px}
+#sew .part h2{color:#fff}
+#sew .part p{margin:8px 0 0;opacity:.85;font-size:15px}
+#sew .diag{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:40px}
+#sew .diag-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+#sew .fine{font-size:13px;color:var(--muted);margin-top:30px}
+
+/* ---- brand overrides ---- */
+#sew h1{font-weight:700;letter-spacing:-.03em}
+#sew .eyebrow{color:var(--ink);display:flex;align-items:center;gap:10px}
+#sew .eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--green);flex:none}
+#sew .btn{letter-spacing:.01em}
+#sew .btn:hover{background:var(--green);color:#000}
+#sew .btn.ghost:hover{background:#F4FAEF;color:#000}
+#sew .pill{color:#000}
+#sew .pill[style*="#000000"],#sew .pill[style*="var(--sev)"],#sew .heat td[style*="#000000"]{color:#fff}
+#sew .kpi .big{font-weight:600}
+#sew .start .speed,#sew .card .bridge{color:var(--ink)}
+#sew .start .speed::before,#sew .card .bridge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+#sew .submit .btn:hover{background:var(--green)}
+#sew input[type=text]:focus,#sew select:focus{outline-color:var(--ink)}
+
+/* ---- accessibility (WCAG 2.2 AA) ---- */
+#sew .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#sew :focus-visible{outline:3px solid #000;outline-offset:2px}
+#sew .submit :focus-visible,#sew .part :focus-visible{outline-color:#fff}
+#sew .scale input:focus-visible+span{outline:3px solid #000;outline-offset:2px}
+#sew input[type=text]:focus,#sew select:focus{outline:3px solid #000;outline-offset:1px}
+#sew h2[tabindex="-1"]:focus{outline:none}
+#sew .scale span,#sew .chip,#sew .tab,#sew input[type=text],#sew select{border-color:#6C6C6C}
+#sew .chip[aria-pressed="true"],#sew .tab[aria-pressed="true"]{border-color:#000}
+#sew .pill,#sew .heat td{color:#000}
+#sew .pill[style*="#1F4B47"],#sew .pill[style*="var(--sev)"],#sew .heat td[style*="#1F4B47"]{color:#fff}
+#sew .start .n,#sew .step b{color:#000}
+#sew .err{display:none;margin:-4px 0 10px!important;font-size:14px!important;font-weight:600;color:#000}
+#sew .err::before{content:"! ";}
+#sew .q.flag{border-left:4px solid #000}
+#sew .q.flag .err{display:block}
+#sew .alertmsg{margin:6px 0 0;font-weight:600;color:#fff}
+#sew .alertmsg:empty{display:none}
+#sew .x{min-width:40px;min-height:40px}
+#sew .legend b{flex:none}
+@media (prefers-reduced-motion: reduce){#sew *{transition:none!important}}
+#sew svg{max-width:100%;height:auto}
+@media (max-width:900px){
+  #sew .hero,#sew .layout,#sew .res-grid,#sew .rec{grid-template-columns:minmax(0,1fr)}
+  #sew .side{position:static;order:-1}
+  #sew .kpis,#sew .starts{grid-template-columns:minmax(0,1fr)}
+  #sew .hero-wheel{display:none}
+}
+@media (max-width:520px){
+  #sew table th:nth-child(3),#sew table td:nth-child(3){display:none}
+  #sew td,#sew th{padding:9px 4px}
+  #sew .pill{padding:3px 8px}
+  #sew .scale{grid-template-columns:repeat(2,1fr)}
+  #sew .scale label.dk{grid-column:span 2}
+}
+@media print{
+  #sew .hero,#sew .layout,#sew .actions,#sew .rec .cta .btn{display:none!important}
+  #sew #sew-results{display:block!important;border:0;margin:0;padding:0}
+}
+</style>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">The Sales Engine Wheel: GTM Self-Assessment for Founders</div>
+      <h1>Can your company sell without you?</h1>
+      <p class="lede">Revenue that scales needs two things: a go-to-market system that works, and a sales team that's diverse, collaborative and high-performing enough to run it. Most assessments only look at one. The Sales Engine Wheel checks both. Rate 32 common symptoms across 16 areas, and you'll see where the risk sits, how your system and culture affect each other, and where I'd start.</p>
+      <div class="facts">
+        <span class="fact">About 10 minutes</span>
+        <span class="fact">2 parts · 16 areas</span>
+        <span class="fact">Instant results, no sign-up</span>
+      </div>
+      <a class="btn" href="#sew-start">Start the assessment</a>
+    </div>
+    <div class="hero-wheel" aria-hidden="true"><svg id="sew-hero-svg" viewBox="-95 -30 590 460" width="100%"></svg></div>
+  </section>
+
+  <!-- ASSESSMENT -->
+  <div class="layout" id="sew-start">
+    <div>
+      <p class="muted" style="margin-bottom:26px">Answer as the leader of the business, based on what you actually see happening, not what the reports say. If you're not sure, choose <em>Don't know</em>. Choosing <em>Don't know</em> will counts as <em>Often</em>, since a blind spot is a risk in itself.</p>
+
+      <div class="stage">
+        <h3 id="sew-stage-h">First, where is your company today?</h3>
+        <div class="opts" id="sew-stage" role="group" aria-labelledby="sew-stage-h">
+          <button type="button" class="chip" data-v="early" aria-pressed="false">Founder-led sales</button>
+          <button type="button" class="chip" data-v="scaling" aria-pressed="false">Building a sales team</button>
+          <button type="button" class="chip" data-v="established" aria-pressed="false">Established team, scaling or in transition</button>
+        </div>
+      </div>
+
+      <div id="sew-questions"></div>
+
+      <div class="submit">
+        <div>
+          <h3 style="color:#fff">Ready to see your wheel?</h3>
+          <div id="sew-remaining" style="font-size:14px;opacity:.8;margin-top:4px">32 statements left</div><p class="alertmsg" id="sew-alert" role="alert"></p>
+        </div>
+        <button type="button" class="btn" id="sew-show">Show my results</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <svg id="sew-svg" viewBox="-95 -30 590 460" width="100%" role="img" aria-label="Live risk wheel. Your scores by area also appear in a table with your results."></svg>
+      <div class="bar"><i id="sew-bar"></i></div>
+      <div class="count" id="sew-count">0 of 32 answered</div>
+      <div class="legend">
+        <span><b style="background:var(--low)"></b>Low (0–24)</span>
+        <span><b style="background:var(--elev)"></b>Elevated (25–49)</span>
+        <span><b style="background:var(--high)"></b>High (50–74)</span>
+        <span><b style="background:var(--sev)"></b>Severe (75–100)</span>
+        <span><b style="border:1.5px dashed var(--ink);background:none"></b>Action line (50)</span></div><div class="legend" style="margin-top:6px"><span><b style="width:18px;height:3px;background:#000"></b>Outer ring: GTM system</span><span><b style="width:18px;height:3px;background:#6C6C6C"></b>Outer ring: sales culture</span>
+      </div>
+      <p class="muted" style="font-size:13px;text-align:center;margin:12px 0 0">Click a segment to jump to that area.</p>
+    </aside>
+  </div>
+
+  <!-- RESULTS -->
+  <section id="sew-results">
+    <div class="eyebrow">Your results</div>
+    <h2 id="sew-headline" tabindex="-1">Your Sales Engine Wheel</h2>
+
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Overall risk index</div><div class="big" id="sew-overall">0</div><div style="margin-top:10px" id="sew-band"></div></div>
+      <div class="kpi"><div class="lbl">Part 1: GTM system</div><div class="big" id="sew-sys">0</div><div style="margin-top:10px" id="sew-sys-band"></div></div>
+      <div class="kpi"><div class="lbl">Part 2: Sales culture</div><div class="big" id="sew-cul">0</div><div style="margin-top:10px" id="sew-cul-band"></div></div>
+    </div>
+
+    <div class="diag">
+      <div class="eyebrow" style="margin-bottom:8px">How your system and culture fit together</div>
+      <h2 id="sew-diag-title"></h2>
+      <p id="sew-diag-body" style="margin:12px 0 0;max-width:820px"></p>
+      <div class="diag-facts"><span><b id="sew-above">0</b> of 16 areas over the action line</span><span>Biggest gap: <b id="sew-worst">—</b> <em class="muted" id="sew-worst-n"></em></span></div>
+    </div>
+
+    <div class="res-grid">
+      <svg id="sew-res-svg" viewBox="-95 -30 590 460" width="100%" role="img" aria-label="Your sales engine wheel"></svg>
+      <div>
+        <h3 style="margin-bottom:12px">Risk by area</h3>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Area</th><th>Part</th><th>Risk</th><th>Score</th><th>Rating</th></tr></thead>
+          <tbody id="sew-table"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:50px">Where I'd start</h2>
+    <p class="muted">Your three highest-risk symptoms and the first fix for each. If two score the same, the faster fix comes first.</p>
+    <div class="starts" id="sew-starts"></div>
+
+    <div class="rec">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">Recommended next step</div>
+        <h2 id="sew-rec-title"></h2>
+        <p id="sew-rec-body" style="margin-top:12px"></p>
+        <ul id="sew-rec-list"></ul>
+      </div>
+      <div class="cta">
+        <p style="margin:0">Want to talk through your wheel? I'll go over your results with you on a free 30-minute call. No pitch unless you ask for one.</p>
+        <a class="btn" href="https://calendly.com/amandaschlegel" target="_blank" rel="noopener">Book a 30-minute call<span class="sr"> (opens in a new tab)</span></a>
+        <a href="mailto:amanda@amandaschlegel.com?subject=My%20Sales%20Engine%20Wheel%20results" style="color:var(--ink);font-size:14px">or email me at amanda@amandaschlegel.com</a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn ghost" onclick="window.print()">Save as PDF</button>
+      <button type="button" class="btn ghost" id="sew-edit">Change my answers</button>
+    </div>
+
+    <p class="fine">This is a directional screen based on your own observations, not an audit of your data or your culture. A Diagnostic Day, where I review your data and sit in on your team's meetings, one-on-ones and pipeline reviews, is how we confirm what's really going on. © Amanda Schlegel, LLC · amandaschlegel.com</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var SM = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth";
+  var PARTS = [
+    {name:"GTM system", n:1, desc:"Who you sell to, what you say, and the process, numbers and structure behind it."},
+    {name:"Sales culture", n:2, desc:"Whether your team is diverse, collaborative and high-performing enough to run the system."}
+  ];
+  var AREAS = [
+    {part:0, name:"ICP & segmentation", short:"ICP", desc:"Who you sell to, and whether everyone agrees.", qs:[
+      {t:"We pursue almost any deal that comes in, even when it's outside our best-fit customer.", fix:"Define a data-backed ICP from your best customers, and give the team clear permission to walk away from poor-fit deals.", s:1},
+      {t:"Win rates and deal sizes vary widely and we can't explain the pattern by segment.", fix:"Cut closed-won and closed-lost data by segment, industry and size to find where you actually win, and point pipeline there.", s:2}
+    ]},
+    {part:0, name:"Messaging & positioning", short:"Messaging", desc:"How clearly the market understands why you.", qs:[
+      {t:"Prospects struggle to explain how we're different from the alternatives.", fix:"Sharpen positioning around the one problem you solve better than anyone, and prove it with customer outcomes.", s:2},
+      {t:"We lose more deals to “no decision” than to competitors.", fix:"Rebuild discovery and the value story around the buyer's cost of doing nothing.", s:1}
+    ]},
+    {part:0, name:"Marketing & demand", short:"Demand", desc:"Whether marketing creates real pipeline.", qs:[
+      {t:"Marketing reports on activity (leads, clicks, MQLs) more than pipeline and revenue created.", fix:"Tie marketing goals to sourced pipeline and revenue, and review them together with sales each month.", s:1},
+      {t:"Sales regularly says marketing's leads are poor quality.", fix:"Agree a shared lead definition and a hand-off SLA between marketing and sales, then track it.", s:1}
+    ]},
+    {part:0, name:"Funnel & sales process", short:"Sales process", desc:"How deals move from first call to close.", qs:[
+      {t:"Our deal stages are based on seller judgment rather than what the buyer has actually done.", fix:"Rewrite stages with clear, buyer-verified exit criteria so every stage means the same thing for every seller.", s:1},
+      {t:"Each seller sells their own way; there's no repeatable playbook.", fix:"Capture what your best performers do in a simple sales playbook, and coach the team to it.", s:2}
+    ]},
+    {part:0, name:"Pipeline & forecast", short:"Pipeline", desc:"Whether you can trust the number.", qs:[
+      {t:"We miss forecast, or the number comes together in a scramble at quarter-end.", fix:"Set a weekly forecast cadence with defined categories (commit, best case, pipeline) and hold sellers to them.", s:1},
+      {t:"We don't know our pipeline coverage, or it's below about 3x the target.", fix:"Build a coverage model from your real win rates and cycle times, and set pipeline-creation targets from it.", s:2}
+    ]},
+    {part:0, name:"Team & structure", short:"Structure", desc:"Whether the organization can scale beyond its heroes.", qs:[
+      {t:"A few people, often the founder, bring in most of the revenue.", fix:"Plan the move from founder-led or hero-led selling to a structure where results don't depend on one person.", s:2},
+      {t:"New sellers take longer to ramp than we planned, or don't ramp at all.", fix:"Create a structured 90-day onboarding and ramp plan with clear milestones.", s:2}
+    ]},
+    {part:0, name:"Metrics & targets", short:"Metrics", desc:"Whether the numbers are realistic and shared.", qs:[
+      {t:"The leadership team looks at different numbers and disagrees about which ones matter.", fix:"Agree on one GTM scorecard with a handful of leading and lagging KPIs that everyone reviews.", s:1},
+      {t:"Quotas are set top-down, without a capacity model behind them.", fix:"Build realistic numbers from the bottom up: capacity, ramp, win rate and deal size.", s:2}
+    ]},
+    {part:0, name:"Retention & expansion", short:"Retention", desc:"Whether you keep and grow the customers you win.", qs:[
+      {t:"Customer success mostly gets involved when something has already gone wrong.", fix:"Move CS to a proactive model with health scores, success plans and regular business reviews.", s:2},
+      {t:"We don't have a deliberate motion for growing existing accounts.", fix:"Build an expansion playbook: who owns it, which signals trigger it, and how it's measured.", s:2}
+    ]},
+    {part:1, p:"Diverse", name:"Inclusive hiring", short:"Hiring", desc:"Who gets in the door, and how you decide.", qs:[
+      {t:"Most of our sellers come from similar backgrounds, networks or previous companies.", fix:"Widen sourcing beyond referrals and the usual competitor list, and aim for a diverse slate of candidates for every role.", s:1},
+      {t:"We hire on “culture fit” and gut feel more than a defined profile of what success looks like.", fix:"Write a success profile for each role and use structured interviews with the same scorecard for every candidate.", s:1}
+    ]},
+    {part:1, p:"Diverse", name:"Belonging & psychological safety", short:"Belonging", desc:"Whether everyone can speak up and be heard.", qs:[
+      {t:"Sellers hide bad news on a deal until it's too late to help.", fix:"Make early escalation safe: leaders respond to bad news with help, not blame, and say so out loud.", s:1},
+      {t:"People from underrepresented groups leave the team faster than others.", fix:"Hold stay interviews, review exit data by group, and fix the patterns behind the departures.", s:2}
+    ]},
+    {part:1, p:"Diverse", name:"Equitable opportunity", short:"Opportunity", desc:"Whether the path to winning is fair.", qs:[
+      {t:"Territories, accounts and leads go to whoever asks loudest or is favored, not by a clear rule.", fix:"Publish transparent rules for how territories, accounts and leads are assigned.", s:1},
+      {t:"We haven't checked whether pay, quota or attainment differ across groups.", fix:"Run a pay, quota and attainment equity review, and close any gaps you find.", s:2}
+    ]},
+    {part:1, p:"Collaborative", name:"Teamwork", short:"Teamwork", desc:"Whether sellers win together or alone.", qs:[
+      {t:"Our sellers compete with each other more than they help each other.", fix:"Add team-level goals and recognition alongside individual quota.", s:1},
+      {t:"Our comp plan discourages sharing deals or helping a colleague.", fix:"Redesign comp to reward the behavior you want: split credit, overlays or a team component.", s:2}
+    ]},
+    {part:1, p:"Collaborative", name:"Cross-functional partnership", short:"Partnership", desc:"How sales works with marketing, CS and product.", qs:[
+      {t:"When we miss the number, sales, marketing and customer success blame each other.", fix:"Set shared revenue goals across the teams and hold a joint monthly GTM review.", s:1},
+      {t:"Sales treats other teams as support functions rather than partners.", fix:"Bring marketing, CS and product into account planning and strategy on big deals.", s:1}
+    ]},
+    {part:1, p:"Collaborative", name:"Trust & leadership", short:"Leadership", desc:"Whether leaders model what they ask for.", qs:[
+      {t:"Decisions that affect the sales team are made without asking them.", fix:"Get sellers' input on territories, process and tools before decisions are final.", s:1},
+      {t:"Leaders talk about one set of values and reward another.", fix:"Make what you recognize, promote and pay for match the culture you say you want.", s:2}
+    ]},
+    {part:1, p:"High-performing", name:"Coaching & learning", short:"Coaching", desc:"Whether people keep getting better.", qs:[
+      {t:"Managers spend more time inspecting the CRM than coaching their people.", fix:"Protect weekly coaching time with each seller, focused on skills as well as deals.", s:1},
+      {t:"Training happens at onboarding and then mostly stops.", fix:"Build an ongoing learning plan with skill sprints, peer learning and outside expertise.", s:2}
+    ]},
+    {part:1, p:"High-performing", name:"Performance & accountability", short:"Performance", desc:"Whether high standards apply to everyone.", qs:[
+      {t:"Low performance is tolerated too long or handled inconsistently.", fix:"Set up a fair, consistent performance process with clear support plans and timelines.", s:2},
+      {t:"Top performers get a pass on behavior that hurts the team.", fix:"Hold everyone to the same standard: how you win matters as much as how much you win.", s:1}
+    ]}
+  ];
+  var TOTAL = AREAS.reduce(function(n,a){return n+a.qs.length},0);
+  var SCALE = [["0","Not true"],["1","Sometimes"],["2","Often"],["3","Always"],["dk","Don't know"]];
+  var answers = {}, stage = null;
+  var HEX = {Low:"#DCF0ED",Elevated:"#97CEC7",High:"#52ADA2",Severe:"#1F4B47"};
+
+  function band(r){ var n = r<25?"Low":r<50?"Elevated":r<75?"High":"Severe"; return [n,HEX[n]]; }
+  function val(v){ return v==="dk" ? 2 : +v; }
+  function areaRisk(i){
+    var a=AREAS[i], sum=0, n=0;
+    a.qs.forEach(function(q,j){ var v=answers[i+"-"+j]; if(v!==undefined){sum+=val(v);n++;} });
+    return n ? Math.round(sum/(3*n)*100) : null;
+  }
+  function avg(list){ var v=list.filter(function(r){return r!==null}); return v.length ? Math.round(v.reduce(function(a,b){return a+b},0)/v.length) : null; }
+  function risks(){ return AREAS.map(function(_,i){return areaRisk(i)}); }
+  function partRisk(rs,p){ return avg(rs.filter(function(_,i){return AREAS[i].part===p})); }
+  function pill(r){ var b=band(r); return '<span class="pill" style="background:'+b[1]+'">'+b[0]+' risk</span>'; }
+
+  /* ---------- build questions ---------- */
+  var host=document.getElementById("sew-questions"), qn=0, html="";
+  AREAS.forEach(function(a,i){
+    if(i===0 || AREAS[i-1].part!==a.part){
+      var P=PARTS[a.part];
+      html += '<div class="part"><div class="eyebrow">Part '+P.n+' of 2</div><h2>'+P.name.charAt(0).toUpperCase()+P.name.slice(1)+'</h2><p>'+P.desc+'</p></div>';
+    }
+    html += '<div class="area" id="sew-area-'+i+'"><div class="area-head"><h3>'+a.name+'</h3><span class="tag">'+(a.p ? a.p : PARTS[a.part].name)+'</span></div><div class="area-desc">'+a.desc+'</div>';
+    a.qs.forEach(function(q,j){
+      qn++;
+      html += '<div class="q" id="sew-q-'+i+'-'+j+'"><p id="sew-t-'+i+'-'+j+'"><b>'+qn+'.</b> '+q.t+'</p><p class="err">Choose an answer for this statement.</p><div class="scale" role="radiogroup" aria-labelledby="sew-t-'+i+'-'+j+'">';
+      SCALE.forEach(function(s){
+        html += '<label class="'+(s[0]==="dk"?"dk":"")+'"><input type="radio" name="sew-'+i+'-'+j+'" value="'+s[0]+'"><span>'+s[1]+'</span></label>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div>';
+  });
+  host.innerHTML = html;
+
+  host.addEventListener("change", function(e){
+    if(e.target.type!=="radio") return;
+    var k=e.target.name.replace("sew-","");
+    answers[k]=e.target.value;
+    var q=document.getElementById("sew-q-"+k); if(q) q.classList.remove("flag");
+    update();
+  });
+  document.getElementById("sew-stage").addEventListener("click", function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    stage=b.getAttribute("data-v");
+    [].forEach.call(this.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", c===b ? "true":"false"); });
+  });
+
+  /* ---------- wheel ---------- */
+  var CX=200, CY=200, R0=34, RMAX=166;
+  function rr(r){ return R0+(RMAX-R0)*r/100; }
+  function pt(r,deg){ var a=(deg-90)*Math.PI/180; return [CX+r*Math.cos(a), CY+r*Math.sin(a)]; }
+  function arc(r,a1,a2){ var p1=pt(r,a1),p2=pt(r,a2); return "M"+p1+" A"+r+","+r+" 0 "+(a2-a1>180?1:0)+" 1 "+p2; }
+  function wedge(r1,r2,a1,a2){ var p1=pt(r2,a1),p2=pt(r2,a2),p3=pt(r1,a2),p4=pt(r1,a1); return "M"+p1+" A"+r2+","+r2+" 0 0 1 "+p2+" L"+p3+" A"+r1+","+r1+" 0 0 0 "+p4+"Z"; }
+  function drawWheel(svg, rs, interactive){
+    var n=AREAS.length, step=360/n, gap=1, s="";
+    [25,50,75,100].forEach(function(v){ s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+rr(v)+'" fill="none" stroke="#DDEFD0"/>'; });
+    // part arcs
+    s+='<path d="'+arc(RMAX+7,1,179)+'" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>';
+    s+='<path d="'+arc(RMAX+7,181,359)+'" fill="none" stroke="#6C6C6C" stroke-width="3" stroke-linecap="round"/>';
+    AREAS.forEach(function(a,i){
+      var a1=i*step+gap, a2=(i+1)*step-gap, r=rs[i];
+      s+='<path d="'+wedge(R0,RMAX,a1,a2)+'" fill="#F4FAEF"/>';
+      if(r!==null && r>0) s+='<path d="'+wedge(R0,rr(r),a1,a2)+'" fill="'+band(r)[1]+'" stroke="#000" stroke-width="0.8"/>';
+      if(interactive) s+='<path class="seg" data-i="'+i+'" d="'+wedge(R0,RMAX,a1,a2)+'" fill="transparent"><title>'+a.name+(r===null?"":" — "+r)+'</title></path>';
+      var mid=(i+.5)*step, lp=pt(RMAX+24,mid);
+      var anchor=(mid>8&&mid<172)?"start":(mid>188&&mid<352)?"end":"middle";
+      var col = "#000000";
+      s+='<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" font-size="13" fill="'+col+'">'+a.short+(r===null?'':' <tspan fill="#6C6C6C">'+r+'</tspan>')+'</text>';
+    });
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+rr(50)+'" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7" pointer-events="none"/>';
+    var tot=avg(rs);
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(R0-3)+'" fill="#fff" stroke="#DDEFD0"/>';
+    s+='<text x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle" font-size="22" font-family="Montserrat,Helvetica,Arial,sans-serif" font-weight="600" fill="#000000">'+(tot===null?"–":tot)+'</text>';
+    svg.innerHTML=s;
+  }
+
+  var live=document.getElementById("sew-svg");
+  live.addEventListener("click", function(e){
+    var seg=e.target.closest(".seg"); if(!seg) return;
+    document.getElementById("sew-area-"+seg.getAttribute("data-i")).scrollIntoView({behavior:SM});
+  });
+  function update(){
+    var n=Object.keys(answers).length, left=TOTAL-n;
+    document.getElementById("sew-count").textContent = n+" of "+TOTAL+" answered";
+    document.getElementById("sew-bar").style.width = (n/TOTAL*100)+"%";
+    document.getElementById("sew-remaining").textContent = left ? left+" statement"+(left>1?"s":"")+" left" : "All done. Your results are ready.";
+    drawWheel(live, risks(), true);
+  }
+
+  /* ---------- diagnosis: how system and culture interact ---------- */
+  function diagnose(sys, cul){
+    var S=sys>=50, Cu=cul>=50;
+    if(!S && !Cu) return {t:"Built to scale", b:"Your system and your culture are both in good shape, and they reinforce each other. Good process gives a strong team room to perform, and a strong team keeps the process honest. The job now is protecting both as you hire, because culture and process both erode fastest during growth."};
+    if(S && !Cu) return {t:"A strong team running on a weak system", b:"Your people are carrying the business. You have a team that wants to collaborate and perform, but the system around them (ICP, process, pipeline, targets) isn't giving them a fair shot. That works for a while, then your best people burn out or leave. Fix the system and you'll be surprised how much this team can do."};
+    if(!S && Cu) return {t:"A solid system with a fragile team", b:"The mechanics are mostly there, but the culture underneath them is under strain. That shows up later in the numbers: in attrition, in slow ramps, in hidden bad news and in a forecast you can't trust. The system will only perform as well as the team running it, so this is the moment to invest in the people side."};
+    return {t:"Both need rebuilding, together", b:"Your system and your culture are both over the action line, and they're making each other worse. A broken process creates blame and burnout, and a strained team won't adopt a better process. Fixing one without the other rarely sticks. This calls for leadership that can rebuild both at the same time."};
+  }
+  function recommend(ov, above){
+    if(stage==="early"){
+      return {t:"Revenue Strategy Advisory", b:"At the founder-led stage, the system and the culture are both being set right now, by you. Getting the ICP, the process and your first hiring profile right is far easier than fixing them at twenty sellers.",
+        l:["One 90-minute strategy session and up to two advisory calls each month","ICP, founder-led sales, and a hiring profile for your first sellers","Part of an accelerator? Ask about my Accelerator & Founder Program"]};
+    }
+    if(ov>=50 || above>=6){
+      return {t:"Fractional CRO, starting with a Diagnostic Day", b:"Your wheel shows risk across many parts of the engine. That points to a leadership gap more than a single broken process. Start with a Diagnostic Day to confirm the picture, then embed a Fractional CRO to rebuild the system and lead the culture change alongside your team.",
+        l:["1–2 day Diagnostic: I review the data and sit in on your team's meetings, one-on-ones and pipeline reviews","A dedicated day each week, embedded with your leadership team","Built on the GTM Clarity Framework™, from assessment to predictable execution"]};
+    }
+    if(ov>=25 || above>=1){
+      return {t:"A Diagnostic Day", b:"You have specific gaps worth confirming before you invest in fixing them. In one to two days I look at both sides: how the system performs in your data, and how the team actually works together. You get a prioritized plan covering both.",
+        l:["Covers revenue, pipeline, forecast, messaging, funnel, marketing and ICP","Direct observation of your team, not just a survey","Prioritized next steps for the system and the culture"]};
+    }
+    return {t:"Revenue Strategy Advisory", b:"Your engine looks healthy. The challenge now is keeping it that way as you grow. An experienced sounding board helps you scale the system and protect the culture.",
+      l:["One 90-minute strategy session each month","Up to two advisory calls each month, plus email support","Extra support by the hour when you need it"]};
+  }
+
+  /* ---------- results ---------- */
+  function showResults(){
+    if(Object.keys(answers).length<TOTAL){
+      var first=null;
+      AREAS.forEach(function(a,i){ a.qs.forEach(function(_,j){
+        if(answers[i+"-"+j]===undefined){ var el=document.getElementById("sew-q-"+i+"-"+j); el.classList.add("flag"); if(!first) first=el; }
+      });});
+      var miss=TOTAL-Object.keys(answers).length; document.getElementById("sew-alert").textContent=miss+" statement"+(miss>1?"s":"")+" still "+(miss>1?"need":"needs")+" an answer. Each one is marked."; first.scrollIntoView({behavior:SM,block:"center"}); first.querySelector("input").focus({preventScroll:true});
+      return;
+    }
+    var rs=risks(), ov=avg(rs), sys=partRisk(rs,0), cul=partRisk(rs,1);
+    var above=rs.filter(function(r){return r>=50}).length;
+    var worst=0; rs.forEach(function(r,i){ if(r>rs[worst]) worst=i; });
+    var wcount=AREAS[worst].qs.filter(function(_,j){ return val(answers[worst+"-"+j])>=2; }).length;
+
+    document.getElementById("sew-overall").textContent=ov;
+    document.getElementById("sew-band").innerHTML=pill(ov);
+    document.getElementById("sew-sys").textContent=sys;
+    document.getElementById("sew-sys-band").innerHTML=pill(sys);
+    document.getElementById("sew-cul").textContent=cul;
+    document.getElementById("sew-cul-band").innerHTML=pill(cul);
+    document.getElementById("sew-above").textContent=above;
+    document.getElementById("sew-worst").textContent=AREAS[worst].name;
+    document.getElementById("sew-worst-n").textContent="("+wcount+" of "+AREAS[worst].qs.length+" symptoms rated Often or Always)";
+    var d=diagnose(sys,cul);
+    document.getElementById("sew-diag-title").textContent=d.t;
+    document.getElementById("sew-diag-body").textContent=d.b;
+    document.getElementById("sew-headline").textContent = above===0 ? "Your sales engine is in good shape. Here's where to keep watch." : (above===1 ? "One area is over the action line." : above+" of 16 areas are over the action line.");
+    drawWheel(document.getElementById("sew-res-svg"), rs, false);
+
+    var order=rs.map(function(r,i){return i}).sort(function(x,y){return rs[y]-rs[x]});
+    document.getElementById("sew-table").innerHTML = order.map(function(i){
+      var r=rs[i], bb=band(r), a=AREAS[i];
+      return '<tr><td>'+a.name+'</td><td class="muted" style="font-size:13px">'+(a.part?"Culture":"System")+'</td><td><div class="mini"><i style="width:'+r+'%;background:'+bb[1]+'"></i><em></em></div></td><td class="num">'+r+'</td><td><span class="pill" style="background:'+bb[1]+'">'+bb[0]+'</span></td></tr>';
+    }).join("");
+
+    var syms=[];
+    AREAS.forEach(function(a,i){ a.qs.forEach(function(q,j){ syms.push({a:a,q:q,v:val(answers[i+"-"+j]),ar:rs[i]}); }); });
+    syms.sort(function(x,y){ return (y.v-x.v) || (x.q.s-y.q.s) || (y.ar-x.ar); });
+    var top=syms.filter(function(s){return s.v>0}).slice(0,3);
+    document.getElementById("sew-starts").innerHTML = top.length ? top.map(function(s,k){
+      return '<div class="start"><div class="n">0'+(k+1)+'</div><div class="area-n">'+s.a.name+' · '+(s.a.part?"Sales culture":"GTM system")+'</div><div class="sym">“'+s.q.t+'”</div><div class="fix"><b>Fix:</b> '+s.q.fix+'</div><div class="speed">'+(s.q.s===1?"Quick win · weeks":"Structural · a quarter")+'</div></div>';
+    }).join("") : '<p>No symptoms flagged. Nice work. Revisit this every quarter as you grow.</p>';
+
+    var rec=recommend(ov,above);
+    document.getElementById("sew-rec-title").textContent=rec.t;
+    document.getElementById("sew-rec-body").textContent=rec.b;
+    document.getElementById("sew-rec-list").innerHTML=rec.l.map(function(x){return "<li>"+x+"</li>"}).join("");
+
+    var res=document.getElementById("sew-results"); res.style.display="block"; res.scrollIntoView({behavior:SM}); document.getElementById("sew-alert").textContent=""; document.getElementById("sew-headline").focus({preventScroll:true});
+  }
+  document.getElementById("sew-show").addEventListener("click", showResults);
+  document.getElementById("sew-edit").addEventListener("click", function(){ document.getElementById("sew-start").scrollIntoView({behavior:SM}); });
+
+  var demo=[22,58,41,67,80,35,52,18,30,62,45,28,55,38,70,24];
+  drawWheel(document.getElementById("sew-hero-svg"), demo, false);
+  update();
+})();
+</script>
+</div>
+<!-- ===== END SALES ENGINE WHEEL ===== -->
+
+</body>
+</html>
